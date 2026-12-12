@@ -25,8 +25,7 @@ int main(int argc, char **argv) {
 
             // Check if file exists
             if (fp == NULL) {
-                printf("file '%s' doesn't exist or is locked\n", argv[i]);
-                perror("fopen");
+                perror(argv[i]);
                 printf("\n");
                 continue;
             } else {
@@ -41,7 +40,7 @@ int main(int argc, char **argv) {
                     if (ch != '\n') {
                         readOneChar = true;
                         endLineFound = false;
-                    } else if (ch == '\n') {
+                    } else {
                         endLineFound = true;
                         lineCount++;
                     }
@@ -66,17 +65,12 @@ int main(int argc, char **argv) {
                     }
             
                     rewind(fp);
-                } else {
-                    printf("file '%s' doesn't exist or is locked\n", argv[i]);
-                    perror("fopen");
-                    fclose(fp);
-                    continue;
                 }
 
                 // Print .txt stats
-                printf("====== %s ======\n", argv[i]);
-                printf("Lines: %d\n", lineCount);
-                printf("Size: %ld\n", sizeOfText);
+                printf("====== \033[33m%s\033[0m ======\n", argv[i]);
+                printf("\033[33mLines:\033[0m %d\n", lineCount);
+                printf("\033[33mSize:\033[0m %ld\n", sizeOfText);
                 printf("-------------------\n");
 
                 int lineNum = 1;
@@ -84,29 +78,28 @@ int main(int argc, char **argv) {
 
                 // Print contents of .txt
                 rewind(fp);
-                if (fp != NULL) {
-                    while ((ch = fgetc(fp)) != EOF){
-                        if (lineStart) {
-                            if (lineNumOn) {
-                                printf("    %d ", lineNum);
-                            }
-                            printf("%c", ch);
-                            lineStart = false;
-                        } else if (ch == '\n') {
-                            printf("%c", ch);
-                            lineNum++;
-                            lineStart = true;
-                        } else {
-                            printf("%c", ch);
+                while ((ch = fgetc(fp)) != EOF){
+                    if (lineStart) {
+                        if (lineNumOn) {
+                            printf("    \033[32m%d\033[0m ", lineNum);
                         }
+                        if (ch == '\n') {
+                            lineStart = true;
+                            lineNum++;
+                            printf("%c", ch);
+                            continue;
+                        }
+                        printf("%c", ch);
+                        lineStart = false;
+                    } else if (ch == '\n') {
+                        printf("%c", ch);
+                        lineNum++;
+                        lineStart = true;
+                    } else {
+                        printf("%c", ch);
                     }
-                    fclose(fp);
-                } else {
-                    printf("file '%s' doesn't exist or is locked\n", argv[i]);
-                    perror("fopen");
-                    fclose(fp);
-                    continue;
                 }
+                fclose(fp);
             }
             printf("\n\n");
         }
