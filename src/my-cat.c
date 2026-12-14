@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 
 int main(int argc, char **argv) {
     bool lineNumOn = false;
@@ -11,6 +12,7 @@ int main(int argc, char **argv) {
         while ((fgets(userInput, sizeof(userInput), stdin) != NULL)) {
             fputs(userInput, stdout);
         }
+        return 0;
     }
 
     if (argc > 1) {
@@ -118,17 +120,17 @@ int main(int argc, char **argv) {
                         if (ch == '\n') {
                             lineStart = true;
                             lineNum++;
-                            printf("%c", ch);
+                            putchar(ch);
                             continue;
                         }
-                        printf("%c", ch);
+                        putchar(ch);
                         lineStart = false;
                     } else if (ch == '\n') {
-                        printf("%c", ch);
+                        putchar(ch);
                         lineNum++;
                         lineStart = true;
                     } else {
-                        printf("%c", ch);
+                        putchar(ch);
                     }
                 }
                 fclose(fp);
